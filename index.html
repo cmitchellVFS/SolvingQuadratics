@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic formula study guide</title>
+<meta name="claude:search" content="An interactive study guide for grade 10 quadratics: the quadratic formula, the discriminant, the vertex from standard form and sketching parabolas. A live graph explorer with sliders for a, b and c sits at the top, followed by lessons with step-by-step worked examples, worksheet practice with answers, and a button that generates new practice questions with full solutions and an answer key. It looks like blue graph paper with a red-pen accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday study: clear, encouraging, exact
+   IDEA the worksheet's own graph paper: blue grid, pencil-black ink, the teacher's red pen for checks
+   PICTURE a live parabola on graph paper that moves with a, b, c, marking roots, vertex and axis
+   COLOUR white paper, cobalt blue field and curve, red-pen accent; violet/teal/red for 1/2/0 roots
+   TYPE Lexend headings + Atkinson Hyperlegible body, KaTeX for math
+   LAYOUT blue title band; explorer graph beside its readout (stacked on phones); lessons as text beside steppers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1519);--paper:light-dark(#eef5fa,#131e25);--grid:light-dark(#d4e5f0,#1f2f38);--grid2:light-dark(#a8c5d8,#36505f);--ink:light-dark(#14191d,#e6eef2);--mute:light-dark(#4d5c66,#a3b5bf);--line:light-dark(#d6e1e8,#2a3a43);--blue:light-dark(#1747c8,#86a9ff);--blue2:light-dark(#e9efff,#18264d);--red:light-dark(#c92f22,#ff8f80);--red2:light-dark(#fdebe8,#3a1b17);--vio:light-dark(#6a34c6,#c3a6ff);--vio2:light-dark(#f2ebfe,#2a1f46);--teal:light-dark(#0a7a6d,#5fd4c2);--teal2:light-dark(#e2f5f2,#11332f);--hd:light-dark(#1747c8,#112a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;letter-spacing:-.01em}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.paper{background:var(--paper)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.katex-display{margin:.3em 0;overflow-x:auto;overflow-y:hidden;padding-block:2px}.katex{font-size:1.08em}
+.btn{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--blue)}.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--bg)}.btn:disabled{opacity:.45;cursor:default}.btn.ghost{border-color:transparent;background:transparent}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 1.2em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top h1{font-size:clamp(30px,3.8vw,44px)!important}
+.top{background-color:var(--hd);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;color:#fff;padding-block:22px 20px}
+.top h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 .25em}
+.top p{margin:0;max-width:62ch;color:#dfe7ff}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.top .meta span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px;color:#fff}
+nav.toc{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto;scrollbar-width:thin}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover{background:var(--blue2);color:var(--blue)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Quadratics: formula, discriminant and vertex</h1>
+<p>Lessons 3 and 4 and worksheets W3 and W4 in one place: a live graph, lessons, worked examples, practice and a question generator.</p>
+<div class="meta"><span>MPM2D · Unit 5</span><span>L3 Quadratic formula</span><span>L4 Standard form</span><span>W3 · W4 practice</span></div>
+</div></header>
+<nav class="toc" aria-label="Sections"><div class="scroll">
+<a href="#explorer">Explorer</a><a href="#formula">The formula</a><a href="#solving">Solving</a><a href="#discriminant">Discriminant</a><a href="#vertex">Vertex</a><a href="#together">All together</a><a href="#practice">Practice</a><a href="#generator">New questions</a><a href="#key">Answer key</a>
+</div></nav>
+
+<style>
+.ex-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.ex-graph{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.ex-graph .fig{min-height:clamp(340px,52vw,540px)}
+.ex-graph .gbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:15px}
+.ex-graph label{display:flex;gap:6px;align-items:center;min-height:32px}
+.ex-graph input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.panel{display:grid;gap:14px}
+.eqbig{font-size:22px;padding:12px 14px;border-radius:12px;background:var(--blue2)}
+.sl{display:grid;grid-template-columns:2.2em minmax(0,1fr) 5.2em;gap:10px;align-items:center}
+.sl b{font:700 22px/1 Lexend,sans-serif;color:var(--blue);font-style:italic}
+.sl input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.sl input[type=number]{font:16px "Atkinson Hyperlegible",sans-serif;width:100%;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:700 14px/1.2 "Atkinson Hyperlegible",sans-serif;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.read{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.read>div{padding:10px 14px;border-top:1px solid var(--line)}.read>div:first-child{border-top:0}
+.read .k{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.badge{display:inline-block;font-weight:700;padding:4px 10px;border-radius:999px;font-size:15px}
+.b0{background:var(--red2);color:var(--red)}.b1{background:var(--vio2);color:var(--vio)}.b2{background:var(--teal2);color:var(--teal)}
+.meter{position:relative;height:18px;border-radius:9px;margin:10px 0 4px;background:linear-gradient(90deg,var(--red2) 0 50%,var(--teal2) 50% 100%);border:1px solid var(--line)}
+.meter .tick{position:absolute;left:50%;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--vio);border-radius:2px}
+.meter .mk{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);transition:left .25s}
+.mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.ex-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="explorer"><div class="wrap">
+<h2>See a, b and c change the parabola</h2>
+<p class="lede">The graph shows \(y=ax^2+bx+c\). The panel works out the discriminant, roots and vertex as you drag the sliders or pick an example.</p>
+<div class="ex-grid">
+ <div class="ex-graph">
+  <div class="fig" id="exFig"><svg aria-label="Graph of the parabola"></svg></div>
+  <div class="gbar">
+   <label><input type="checkbox" id="exAos" checked> Axis of symmetry</label>
+   <label><input type="checkbox" id="exPts" checked> Key points</label>
+   <label><input type="checkbox" id="exFit"> Zoom to fit</label>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="eqbig" id="exEq" aria-live="polite"></div>
+  <div class="sl"><b>a</b><input type="range" id="sa" min="0" max="15" step="1" aria-label="a"><input type="number" id="na" step="0.5" aria-label="a value"></div>
+  <div class="sl"><b>b</b><input type="range" id="sb" min="-25" max="25" step="1" aria-label="b"><input type="number" id="nb" step="1" aria-label="b value"></div>
+  <div class="sl"><b>c</b><input type="range" id="sc" min="-25" max="25" step="1" aria-label="c"><input type="number" id="nc" step="1" aria-label="c value"></div>
+  <div class="chips" id="exPre"></div>
+  <div class="read" id="exRead"></div>
+ </div>
+</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start}
+.formula{font-size:26px;text-align:center;padding:18px 12px;border:2px solid var(--blue);border-radius:14px;background:var(--bg);margin:0 0 18px}
+.keys{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.keys li{padding-left:28px;position:relative}.keys li::before{content:"";position:absolute;left:4px;top:.5em;width:12px;height:12px;border-radius:3px;background:var(--blue)}
+.card{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px clamp(14px,2vw,20px)}
+.card h3{margin-bottom:.6em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{border-left:3px solid var(--blue);padding:4px 0 6px 14px}
+.step[hidden]{display:none}
+.part{display:inline-block;font-weight:700;font-size:14px;color:var(--red);margin:6px 0 2px}
+.sh{display:flex;gap:10px;align-items:baseline}
+.sn{flex:none;font:700 13px/22px Lexend,sans-serif;width:24px;height:24px;border-radius:50%;background:var(--blue2);color:var(--blue);text-align:center}
+.ml{padding-left:34px}
+.note{margin:.2em 0 0;padding-left:34px;color:var(--mute);font-size:16px}
+.step .fig{min-height:300px;margin:8px 0 4px 34px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.cnt{font-size:14px;color:var(--mute);margin-left:auto}
+.ans{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--red2);border-left:4px solid var(--red)}
+.ans b{color:var(--red);margin-right:6px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ml,.note{padding-left:0}.step .fig{margin-left:0}.formula{font-size:21px}}
+</style>
+<section class="band paper" id="formula"><div class="wrap two">
+<div>
+<h2>The quadratic formula solves any equation in the form \(ax^2+bx+c=0\)</h2>
+<div class="formula">\(x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\)</div>
+<ul class="keys">
+<li>It finds <b>rational</b>, <b>irrational</b> and <b>non-real</b> solutions, so it works even when factoring is impossible.</li>
+<li>The equation must equal <b>0</b> first. Move every term to one side before you read off a, b and c.</li>
+<li>a, b and c keep their signs. In \(2x^2-4x+7=0\), \(b=-4\), not 4.</li>
+<li>The \(\pm\) means two answers: one with \(+\), one with \(-\).</li>
+<li>It comes from <b>completing the square</b> on the general equation. Using it is a shortcut for doing that every time.</li>
+</ul>
+</div>
+<div class="card"><h3>Where the formula comes from</h3><div id="derive"></div></div>
+</div></section>
+
+<style>
+.method{counter-reset:m;list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.method li{counter-increment:m;position:relative;padding-left:40px}
+.method li::before{content:counter(m);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 15px/28px Lexend,sans-serif;text-align:center}
+.warn{border:1.5px solid var(--red);border-radius:14px;padding:14px 16px;background:var(--red2)}
+.warn h3{color:var(--red);font-size:18px}
+.warn ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.exw{margin-top:14px}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+</style>
+<section class="band" id="solving"><div class="wrap two">
+<div>
+<h2>Solving with the formula: six steps every time</h2>
+<ol class="method">
+<li><b>Rearrange</b> so one side is 0: \(-9=x^2-6x\) becomes \(x^2-6x+9=0\).</li>
+<li><b>Label</b> a, b and c, with their signs.</li>
+<li><b>Substitute</b> into the formula with brackets: \((-7)^2\), not \(-7^2\).</li>
+<li><b>Simplify</b> the discriminant \(b^2-4ac\) and the denominator \(2a\).</li>
+<li><b>Decide</b>: a negative discriminant means stop, no real solutions. Otherwise take the square root, simplifying radicals like \(\sqrt{72}=6\sqrt2\).</li>
+<li><b>Split</b> the \(\pm\) into two answers, reduce, and round to the hundredth only at the end.</li>
+</ol>
+<div class="warn"><h3>Watch for these mistakes</h3><ul>
+<li>\(-b\) when b is negative: if \(b=-7\), then \(-b=+7\).</li>
+<li>\(-4ac\) with a negative a or c: \(-4(3)(-4)=+48\), so the root becomes \(\sqrt{121+48}\).</li>
+<li>Squaring a negative: \((-6)^2=36\). On a calculator, type the brackets.</li>
+<li>Dividing only part of the numerator. In \(\frac{-4\pm6\sqrt2}{4}\), divide <b>both</b> terms by 2: \(\frac{-2\pm3\sqrt2}{2}\).</li>
+<li>Writing \(x=\frac{-8\sqrt{124}}{6}\): the \(\pm\) sign must stay between \(-b\) and the root.</li>
+</ul></div>
+</div>
+<div class="card"><h3>Worked examples from the lesson</h3>
+<p class="lede" style="margin:0">Rational roots (factorable), irrational roots (not factorable) and no real roots. Choose one, then step through it.</p>
+<div class="chips" id="solveChips" style="margin-top:12px"></div>
+<div class="exw" id="solveW"></div>
+</div>
+</div></section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 22px}
+.case{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.case .fig{min-height:190px;border-bottom:1px solid var(--line)}
+.case .in{padding:12px 14px}
+.case h3{font-size:19px;margin:0 0 4px}
+.case p{margin:4px 0 0;font-size:16px}
+.c0 h3{color:var(--red)}.c1 h3{color:var(--vio)}.c2 h3{color:var(--teal)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px;background:var(--bg)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.tbl th{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.case .fig{min-height:160px;border-bottom:0;border-right:1px solid var(--line)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute);font-size:14px}}
+</style>
+<section class="band paper" id="discriminant"><div class="wrap">
+<h2>The discriminant \(b^2-4ac\) tells you how many roots before you solve</h2>
+<p class="lede">It is the part under the square root. You can’t take the square root of a negative number, and \(\pm\sqrt0\) gives only one value, so its sign decides how many times the parabola meets the x-axis.</p>
+<div class="cases">
+ <div class="case c0"><div class="fig gfx" data-cfg='{"a":1,"b":-5,"c":11}'><svg aria-label="Parabola above the x-axis"></svg></div><div class="in"><h3>\(b^2-4ac<0\): no real roots</h3><p>\(0=x^2-5x+11\) gives \(25-44=-19\). The graph never crosses the x-axis.</p></div></div>
+ <div class="case c1"><div class="fig gfx" data-cfg='{"a":1,"b":-6,"c":9}'><svg aria-label="Parabola touching the x-axis"></svg></div><div class="in"><h3>\(b^2-4ac=0\): one real root</h3><p>\(0=x^2-6x+9\) gives \(36-36=0\), so \(x=3\). The vertex is on the x-axis.</p></div></div>
+ <div class="case c2"><div class="fig gfx" data-cfg='{"a":3,"b":8,"c":-5}'><svg aria-label="Parabola crossing the x-axis twice"></svg></div><div class="in"><h3>\(b^2-4ac>0\): two real roots</h3><p>\(0=3x^2+8x-5\) gives \(64+60=124\), so \(x\approx-3.19,\ 0.52\). The graph crosses twice.</p></div></div>
+</div>
+<div class="two">
+<div>
+<h3>Perfect square or not?</h3>
+<p>When \(b^2-4ac\) is a <b>perfect square</b> (0, 1, 4, 9, 16, 25, 36, …) its square root is a whole number, so the solutions are <b>rational</b> and the quadratic <b>can be factored</b>. If you aren’t sure whether something factors, check the discriminant first.</p>
+<div class="scroll"><table class="tbl stack">
+<thead><tr><th>Discriminant</th><th>Roots</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-l="Discriminant">\(&lt;0\)</td><td data-l="Roots">No real roots</td><td data-l="Example">\(x^2+2x+5\): \(4-20=-16\)</td></tr>
+<tr><td data-l="Discriminant">\(=0\)</td><td data-l="Roots">One real (double) root</td><td data-l="Example">\(x^2-6x+9\): \(36-36=0\)</td></tr>
+<tr><td data-l="Discriminant">\(&gt;0\), perfect square</td><td data-l="Roots">Two real rational roots, factorable</td><td data-l="Example">\(x^2-7x+12\): \(49-48=1\)</td></tr>
+<tr><td data-l="Discriminant">\(&gt;0\), not a perfect square</td><td data-l="Roots">Two real irrational roots</td><td data-l="Example">\(x^2+5x+2\): \(25-8=17\)</td></tr>
+</tbody></table></div>
+</div>
+<div class="card"><h3>Example 5: how many real solutions?</h3>
+<div class="chips" id="discChips"></div>
+<div class="exw" id="discW"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.avg{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:16px;flex-wrap:wrap}
+.avg .line{position:relative;flex:1 1 240px;height:52px}
+.avg .line::before{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:var(--ink)}
+.avg .dot{position:absolute;top:13px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.avg .dot.v{background:var(--red)}
+.avg .lb{position:absolute;top:32px;transform:translateX(-50%);font-size:14px;white-space:nowrap}
+</style>
+<section class="band" id="vertex"><div class="wrap two">
+<div>
+<h2>The vertex sits at \(x=-\dfrac{b}{2a}\)</h2>
+<p>A parabola is symmetric about its <b>axis of symmetry</b>, the vertical line through the vertex. So the vertex is halfway between the two x-intercepts. If the roots are 5 and 9, the vertex is at \(x=\frac{5+9}{2}=7\).</p>
+<div class="avg" aria-hidden="true"><div class="line"><span class="dot" style="left:15%"></span><span class="lb" style="left:15%">x = 5</span><span class="dot v" style="left:50%"></span><span class="lb" style="left:50%">x = 7</span><span class="dot" style="left:85%"></span><span class="lb" style="left:85%">x = 9</span></div></div>
+<p>Averaging the two roots from the quadratic formula cancels the square roots and leaves \(-\frac{b}{2a}\). That means you can find the vertex from \(y=ax^2+bx+c\) directly, even when there are no x-intercepts.</p>
+<ul class="keys">
+<li><b>x-coordinate:</b> \(x=-\frac{b}{2a}\). This is also the axis of symmetry.</li>
+<li><b>y-coordinate:</b> substitute that x back into the equation.</li>
+<li>\(a&gt;0\): opens up, vertex is a minimum. \(a&lt;0\): opens down, vertex is a maximum.</li>
+</ul>
+<div class="card" style="margin-top:18px"><h3>Why averaging gives \(-\frac{b}{2a}\)</h3><div id="vderive"></div></div>
+</div>
+<div class="card"><h3>Example 1: find the vertex</h3>
+<div class="chips" id="vtxChips"></div>
+<div class="exw" id="vtxW"></div>
+</div>
+</div></section>
+
+<section class="band paper" id="together"><div class="wrap two">
+<div>
+<h2>Putting it all together: intercepts, axis, vertex, sketch</h2>
+<ol class="method">
+<li><b>x-intercepts:</b> set \(y=0\) and solve, by factoring or the quadratic formula. No real roots means no x-intercepts.</li>
+<li><b>Axis of symmetry:</b> \(x=-\frac{b}{2a}\), or the average of the x-intercepts.</li>
+<li><b>Vertex:</b> substitute the axis value into the equation to get y.</li>
+<li><b>Sketch:</b> plot the vertex and intercepts, the y-intercept \((0,c)\) and its mirror point across the axis. Check the direction: \(a&gt;0\) opens up, \(a&lt;0\) opens down.</li>
+</ol>
+<p class="lede">Quick check before you hand it in: if a is positive and your sketch opens downward (or the reverse), something went wrong.</p>
+</div>
+<div class="card"><h3>Examples 2 to 4 from Lesson 4</h3>
+<div class="chips" id="togChips"></div>
+<div class="exw" id="togW"></div>
+</div>
+</div></section>
+
+<style>
+.pgrp{margin-top:30px}
+.pgrp>h3{font-size:22px;margin-bottom:4px}
+.pgrp>p{margin:0 0 14px;color:var(--mute)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.pq{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px clamp(12px,2vw,18px)}
+.pq header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qn{font:700 15px/1 Lexend,sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:5px 8px}
+.tag{font-size:13px;font-weight:700;color:var(--blue);background:var(--blue2);border-radius:999px;padding:3px 10px}
+.qeq{font-size:19px;margin:6px 0 2px}
+.pq .prompt{margin:8px 0 0;font-size:16px}
+.pq .steps{margin-top:8px}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="practice"><div class="wrap">
+<h2>Practice from worksheets W3 and W4</h2>
+<p class="lede">Try each one on paper first. Reveal one step at a time to check your work as you go, or jump to the answer.</p>
+<div id="prac"></div>
+</div></section>
+
+<style>
+.gen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:end;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.gen label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mute)}
+.gen select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.gen .acts{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.gkey{margin-top:22px;background:var(--bg);border:1.5px solid var(--red);border-radius:14px;padding:14px 18px}
+.gkey summary{cursor:pointer;font:700 18px/1.3 Lexend,sans-serif;color:var(--red);min-height:32px}
+.gkey ol{margin:10px 0 0;padding-left:28px;display:grid;gap:8px}
+.flash{font-size:14px;color:var(--teal);font-weight:700}
+</style>
+<section class="band paper" id="generator"><div class="wrap">
+<h2>Make new practice questions</h2>
+<p class="lede">Every press builds fresh questions with full step-by-step solutions and an answer key. Warm-up keeps a near 1; test-ready uses any a and sometimes makes you rearrange first.</p>
+<div class="gen">
+ <label for="gType">Topic<select id="gType">
+  <option value="mixed">Mixed review</option>
+  <option value="solve">Solve with the quadratic formula</option>
+  <option value="count">Number of roots (discriminant)</option>
+  <option value="nature">Describe the roots: rational or irrational</option>
+  <option value="vertex">Find the vertex</option>
+  <option value="full">Intercepts, axis, vertex and sketch</option>
+ </select></label>
+ <label for="gLvl">Level<select id="gLvl"><option value="1">Warm-up</option><option value="2">Test-ready</option></select></label>
+ <label for="gN">Questions per set<select id="gN"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label>
+ <div class="acts">
+  <button class="btn pri" id="gNew">Generate a new set</button>
+  <button class="btn" id="gAdd">Add one question</button>
+  <button class="btn ghost" id="gCopy">Copy set as text</button>
+  <span class="flash" id="gFlash" aria-live="polite"></span>
+ </div>
+</div>
+<div class="pgrid" id="gList" style="margin-top:16px"></div>
+<details class="gkey" id="gKeyBox"><summary>Answer key for this set</summary><ol id="gKey"></ol></details>
+</div></section>
+
+<style>
+.keytbl td:first-child{white-space:nowrap;font-weight:700;width:5.5em}
+.keygrp{margin-top:20px}
+.keygrp h3{font-size:19px}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="key"><div class="wrap">
+<h2>Answer key: W3 and W4</h2>
+<p class="lede">Worked out by the same steps shown above. The W3 answers match the key printed at the bottom of the worksheet.</p>
+<div id="keyAll"></div>
+</div></section>
+<footer><div class="wrap">Based on MPM2D Unit 5 Lessons 3–4 and worksheets W3–W4. Decimal answers are rounded to the nearest hundredth.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// ===== Quadratic engine: exact arithmetic, step builders, generator =====
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a};
+class Fr{
+  constructor(n,d=1){if(d===0)throw new Error('div0');if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;this.n=n/g;this.d=d/g}
+  add(o){o=F(o);return new Fr(this.n*o.d+o.n*this.d,this.d*o.d)}
+  neg(){return new Fr(-this.n,this.d)}
+  sub(o){return this.add(F(o).neg())}
+  mul(o){o=F(o);return new Fr(this.n*o.n,this.d*o.d)}
+  div(o){o=F(o);return new Fr(this.n*o.d,this.d*o.n)}
+  abs(){return new Fr(Math.abs(this.n),this.d)}
+  get v(){return this.n/this.d}
+  get int(){return this.d===1}
+  eq(o){o=F(o);return this.n===o.n&&this.d===o.d}
+}
+function F(x){
+  if(x instanceof Fr)return x;
+  if(typeof x==='string'){
+    if(x.includes('/')){const[p,q]=x.split('/').map(Number);return new Fr(p,q)}
+    if(x.includes('.')){const k=x.split('.')[1].length;return new Fr(Math.round(parseFloat(x)*10**k),10**k)}
+    return new Fr(parseInt(x,10));
+  }
+  return new Fr(x);
+}
+const isDec=q=>[q.a,q.b,q.c].some(v=>typeof v==='string'&&v.includes('.'));
+const trimDec=x=>{let s=(Math.round(x*1e6)/1e6).toString();return s};
+function r2(x){let s=(Math.round(x*100)/100).toFixed(2);return s==='-0.00'?'0.00':s}
+function frT(f,dec){if(f.int)return String(f.n);if(dec)return trimDec(f.v);return (f.n<0?'-':'')+'\\frac{'+Math.abs(f.n)+'}{'+f.d+'}'}
+function frX(f,dec){if(f.int)return String(f.n).replace('-','−');if(dec)return trimDec(f.v).replace('-','−');return (f.n<0?'−':'')+Math.abs(f.n)+'/'+f.d}
+const isSq=n=>n>=0&&Number.isInteger(Math.sqrt(n))&&Math.round(Math.sqrt(n))**2===n;
+function simp(n){for(let i=Math.floor(Math.sqrt(n));i>=2;i--){if(n%(i*i)===0)return[i,n/(i*i)]}return[1,n]}
+
+// polynomial text: ax^2+bx+c
+function polyTex(A,B,C,dec,v='x'){
+  const parts=[[A,v+'^2'],[B,v],[C,'']];let s='';
+  for(const[c,body]of parts){
+    if(c.n===0)continue;
+    const neg=c.n<0,ab=c.abs();
+    const coef=(ab.n===1&&ab.d===1&&body)?'':frT(ab,dec);
+    s+=(neg?'-':(s?'+':''))+coef+body;
+  }
+  return s||'0';
+}
+function polyTxt(A,B,C,dec,v='x'){
+  const parts=[[A,v+'²'],[B,v],[C,'']];let s='';
+  for(const[c,body]of parts){
+    if(c.n===0)continue;
+    const neg=c.n<0,ab=c.abs();
+    const coef=(ab.n===1&&ab.d===1&&body)?'':frX(ab,dec);
+    s+=(neg?(s?' − ':'−'):(s?' + ':''))+coef+body;
+  }
+  return s||'0';
+}
+const st=(h,t,n,extra)=>Object.assign({h,t,n},extra||{});
+function sumTex(list,T){let s='';list.forEach((f,i)=>{if(i===0)s=T(f);else s+=(f.n<0?'-':'+')+T(f.abs())});return s}
+function mono(c,body,first,T){const neg=c.n<0,ab=c.abs();const k=(ab.n===1&&ab.d===1)?'':T(ab);return (neg?'-':(first?'':'+'))+k+body}
+
+function norm(q){
+  const A=F(q.a),B=F(q.b),C=F(q.c),dec=isDec(q);
+  const T=x=>frT(x,dec),P=x=>'('+T(x)+')',X=x=>frX(x,dec);
+  const B2=B.mul(B),AC4=A.mul(C).mul(4),D=B2.sub(AC4),DEN=A.mul(2),NB=B.neg();
+  const allInt=A.int&&B.int&&C.int;
+  return{A,B,C,dec,T,P,X,B2,AC4,D,DEN,NB,allInt};
+}
+const discLine=(o)=>`${o.T(o.B2)}${o.AC4.n>=0?'-':'+'}${o.T(o.AC4.abs())}`;
+function eqTex(q){const o=norm(q);return q.orig||(polyTex(o.A,o.B,o.C,o.dec)+'=0')}
+function eqTxt(q){const o=norm(q);return q.origTxt||(polyTxt(o.A,o.B,o.C,o.dec)+' = 0')}
+
+// ---------- roots (quadratic formula) ----------
+function roots(q){
+  const o=norm(q),D=o.D;
+  if(D.n<0)return{kind:'none',D};
+  const sq=Math.sqrt(D.v),x1=(o.NB.v+sq)/o.DEN.v,x2=(o.NB.v-sq)/o.DEN.v;
+  if(D.n===0)return{kind:'one',D,x:o.NB.div(o.DEN),x1,x2:x1};
+  const rat=isSq(D.n)&&isSq(D.d);
+  const out={kind:rat?'rat':'irr',D,x1,x2};
+  if(rat){const r=new Fr(Math.round(Math.sqrt(D.n)),Math.round(Math.sqrt(D.d)));out.f1=o.NB.add(r).div(o.DEN);out.f2=o.NB.sub(r).div(o.DEN)}
+  return out;
+}
+function exactIrr(o){ // returns {tex,txt,steps}
+  const nb=o.NB.n,Dn=o.D.n,den=o.DEN.n,S=[];
+  let[k,m]=simp(Dn);
+  const kr=(q,m)=>(q===1?'':q)+'\\sqrt{'+m+'}',krx=(q,m)=>(q===1?'':q)+'√'+m;
+  const fx=(p,q,d)=>{const num=(p!==0?p:'')+'\\pm'+kr(q,m);return d===1?num:'\\dfrac{'+num+'}{'+d+'}'};
+  const fxt=(p,q,d)=>{const num=(p!==0?String(p).replace('-','−')+' ± ':'±')+krx(q,m);return d===1?num:'('+num+')/'+d};
+  if(k>1)S.push(st('Simplify the radical',[`\\sqrt{${Dn}}=\\sqrt{${k*k}\\cdot ${m}}=${kr(k,m)}`,`x=${fx(nb,k,den)}`],`Look for the largest perfect square that divides ${Dn}.`));
+  let p=nb,q=k,d=den;const g=gcd(gcd(p,q),d);
+  if(g>1){p/=g;q/=g;d/=g;S.push(st('Divide every term by the common factor',[`x=${fx(p,q,d)}`],`${nb}, ${k} and ${den} are all divisible by ${g}. Divide the <b>whole</b> numerator, not just one term.`))}
+  if(d<0){p=-p;d=-d;S.push(st('Make the denominator positive',[`x=${fx(p,q,d)}`],'Multiply top and bottom by −1. The ± sign already covers both signs of the root term, so it stays ±.'))}
+  return{tex:'x='+fx(p,q,d),txt:'x = '+fxt(p,q,d),steps:S};
+}
+function solve(q,opt={}){
+  const o=norm(q),{T,P,A,B,C}=o,S=[];
+  if(q.orig)S.push(st('Rearrange into standard form',[q.orig,'\\Rightarrow\\;'+polyTex(A,B,C,o.dec)+'=0'],'Move every term to one side so the other side is 0. Only then can you read off a, b and c.'));
+  if(opt.setY)S.push(st('Set y = 0',['0='+polyTex(A,B,C,o.dec)],'x-intercepts are where the graph meets the x-axis, so y = 0 there.'));
+  S.push(st('Identify a, b and c',[`a=${T(A)},\\quad b=${T(B)},\\quad c=${T(C)}`],'Each value keeps its own sign.'));
+  S.push(st('Write the formula',['x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}']));
+  S.push(st('Substitute, using brackets',[`x=\\dfrac{-${P(B)}\\pm\\sqrt{${P(B)}^2-4${P(A)}${P(C)}}}{2${P(A)}}`],'Brackets stop sign mistakes, especially when b or c is negative.'));
+  S.push(st('Simplify under the root and below the line',[`x=\\dfrac{${T(o.NB)}\\pm\\sqrt{${discLine(o)}}}{${T(o.DEN)}}`,`x=\\dfrac{${T(o.NB)}\\pm\\sqrt{${T(o.D)}}}{${T(o.DEN)}}`],`The number under the root is the discriminant: $b^2-4ac=${T(o.D)}$.`));
+  const R=roots(q);let ans,ansTxt;
+  if(R.kind==='none'){
+    S.push(st('Check the discriminant',[`b^2-4ac=${T(o.D)}<0`],'You can’t take the square root of a negative number, so there are <b>no real solutions</b>. The parabola never touches the x-axis.'));
+    ans='\\text{No real solutions}';ansTxt='No real solutions';
+  }else if(R.kind==='one'){
+    const x=R.x;
+    S.push(st('Only one answer',[`x=\\dfrac{${T(o.NB)}\\pm 0}{${T(o.DEN)}}=${o.DEN.eq(1)?'':`\\dfrac{${T(o.NB)}}{${T(o.DEN)}}=`}${T(x)}`],'The discriminant is 0, so adding or subtracting √0 gives the same value: <b>one real solution</b> (a double root). The vertex sits on the x-axis.'));
+    ans=`x=${T(x)}`+(x.int?'':`\\approx ${r2(x.v)}`);ansTxt='x = '+o.X(x)+(x.int?'':' ≈ '+r2(x.v));
+  }else if(R.kind==='rat'){
+    const r=new Fr(Math.round(Math.sqrt(o.D.n)),Math.round(Math.sqrt(o.D.d)));
+    S.push(st('Take the square root',[`x=\\dfrac{${T(o.NB)}\\pm ${T(r)}}{${T(o.DEN)}}`],`$\\sqrt{${T(o.D)}}=${T(r)}$ exactly, so the roots are <b>rational</b>. This equation could also have been factored.`));
+    const line=(sgn,f)=>{const num=o.NB[sgn==='+'?'add':'sub'](r);const a1=`${T(o.NB)}${sgn}${T(r)}`;return o.DEN.eq(1)?`x=${a1}=${T(f)}`:`x=\\dfrac{${a1}}{${T(o.DEN)}}=\\dfrac{${T(num)}}{${T(o.DEN)}}`+(T(f)===`\\frac{${T(num)}}{${T(o.DEN)}}`?'':`=${T(f)}`)};
+    S.push(st('Split the ± into two answers',[line('+',R.f1),line('-',R.f2)],'One answer uses +, the other uses −. Reduce each fraction.'));
+    ans=`x=${T(R.f1)}\\ \\text{or}\\ x=${T(R.f2)}`;ansTxt=`x = ${o.X(R.f1)} or x = ${o.X(R.f2)}`;
+    if(!R.f1.int||!R.f2.int){ans+=`\\;(\\approx ${r2(R.x1)},\\ ${r2(R.x2)})`;ansTxt+=` (≈ ${r2(R.x1)}, ${r2(R.x2)})`}
+  }else{
+    let ex=null;
+    if(o.allInt){ex=exactIrr(o);S.push(...ex.steps)}
+    const Dt=T(o.D);
+    S.push(st('Calculate each root',[`x_1=\\dfrac{${T(o.NB)}+\\sqrt{${Dt}}}{${T(o.DEN)}}\\approx ${r2(R.x1)}`,`x_2=\\dfrac{${T(o.NB)}-\\sqrt{${Dt}}}{${T(o.DEN)}}\\approx ${r2(R.x2)}`],'The roots are <b>irrational</b> (the root never ends or repeats). Use the full calculator value and round to the nearest hundredth only at the end.'));
+    ans=(ex?ex.tex+';\\ ':'')+`x\\approx ${r2(R.x1)},\\ ${r2(R.x2)}`;ansTxt=(ex?ex.txt+'; ':'')+`x ≈ ${r2(R.x1)}, ${r2(R.x2)}`;
+  }
+  return{steps:S,ans,ansTxt,R,o};
+}
+
+// ---------- discriminant ----------
+function disc(q,mode='count'){
+  const o=norm(q),{T,P,A,B,C}=o,S=[],D=o.D;
+  if(q.orig)S.push(st('Rearrange into standard form',[q.orig,'\\Rightarrow\\;'+polyTex(A,B,C,o.dec)+'=0']));
+  S.push(st('Identify a, b and c',[`a=${T(A)},\\quad b=${T(B)},\\quad c=${T(C)}`]));
+  S.push(st('Calculate the discriminant',[`b^2-4ac=${P(B)}^2-4${P(A)}${P(C)}`,`=${discLine(o)}`,`=${T(D)}`],'Only the part under the square root is needed. No need to finish the whole formula.'));
+  let ans,ansTxt,n;
+  if(D.n<0){n=0;S.push(st('Interpret it',[`${T(D)}<0`],'Negative discriminant: <b>no real roots</b>. The parabola does not reach the x-axis.'));ans='\\text{No real roots}';ansTxt='No real roots (none)'}
+  else if(D.n===0){n=1;S.push(st('Interpret it',['b^2-4ac=0'],'Zero discriminant: <b>one real root</b> (a double root). The vertex is on the x-axis.'));ans='\\text{One real root}';ansTxt='One real root'}
+  else{
+    n=2;const rat=isSq(D.n)&&isSq(D.d);
+    if(mode==='nature'){
+      if(rat){const r=new Fr(Math.round(Math.sqrt(D.n)),Math.round(Math.sqrt(D.d)));S.push(st('Is it a perfect square?',[`\\sqrt{${T(D)}}=${T(r)}`],`Yes. ${T(D)} is a perfect square, so the roots are rational (the quadratic factors).`))}
+      else{const k=Math.floor(Math.sqrt(D.v));S.push(st('Is it a perfect square?',[`${k}^2=${k*k}<${T(D)}<${(k+1)**2}=${k+1}^2`],`No. ${T(D)} sits between two perfect squares, so its square root is irrational.`))}
+      S.push(st('Interpret it',[`${T(D)}>0`],`Positive discriminant: <b>two real ${rat?'rational':'irrational'} roots</b>. The parabola crosses the x-axis twice.`));
+      ans=`\\text{Two real ${rat?'rational':'irrational'} roots}`;ansTxt=`Two real ${rat?'rational':'irrational'} roots`;
+    }else{S.push(st('Interpret it',[`${T(D)}>0`],'Positive discriminant: <b>two real roots</b>. The parabola crosses the x-axis twice.'));ans='\\text{Two real roots}';ansTxt='Two real roots'}
+  }
+  return{steps:S,ans,ansTxt,D,n,o};
+}
+
+// ---------- vertex ----------
+function vertex(q,opt={}){
+  const o=norm(q),{T,P,A,B,C}=o,S=[];
+  const xv=o.NB.div(o.DEN);
+  const t1=A.mul(xv).mul(xv),t2=B.mul(xv),yv=t1.add(t2).add(C);
+  const mid=`\\dfrac{${T(o.NB)}}{${T(o.DEN)}}`;
+  const xl=`x=\\dfrac{-b}{2a}=\\dfrac{-${P(B)}}{2${P(A)}}`+(mid.replace('\\dfrac','\\frac')===`\\frac{${T(xv)}}{1}`||o.DEN.eq(1)?'':`=${mid}`)+`=${T(xv)}`;
+  S.push(st(opt.aosTitle||'x-coordinate of the vertex',[xl],opt.aosNote||'The vertex is on the axis of symmetry, halfway between the x-intercepts. Averaging the two roots always simplifies to −b/2a.'));
+  const sub=`\\left(${T(xv)}\\right)`;
+  const l1='y='+mono(A,sub+'^2',true,T)+(B.n?mono(B,sub,false,T):'')+(C.n?(C.n<0?'-':'+')+T(C.abs()):'');
+  const lines=[l1];
+  const terms=[t1,t2,C].filter(f=>f.n!==0);
+  if(terms.length)lines.push('='+sumTex(terms,T));
+  lines.push('='+T(yv)+(yv.int?'':`\\approx ${r2(yv.v)}`));
+  S.push(st('y-coordinate: substitute into the equation',lines,'Put the x-value back into the original equation. Use brackets around negatives and fractions.'));
+  const vt=`(${T(xv)},\\ ${T(yv)})`,vx=`(${o.X(xv)}, ${o.X(yv)})`;
+  S.push(st('Write the vertex',[`\\text{vertex}=${vt}`],A.n>0?'a > 0, so the parabola opens <b>up</b> and the vertex is a <b>minimum</b>.':'a < 0, so the parabola opens <b>down</b> and the vertex is a <b>maximum</b>.'));
+  return{steps:S,xv,yv,ans:`\\text{vertex }${vt}`,ansTxt:'vertex '+vx,o};
+}
+
+// ---------- full analysis ----------
+function full(q){
+  const s=solve(q,{setY:true}),R=s.R,o=s.o,{T}=o;
+  const steps=s.steps.map(x=>Object.assign({p:'a) x-intercepts'},x));
+  let note='The axis of symmetry is the vertical line through the vertex.';
+  if(R.kind==='rat'&&!R.f1.eq(R.f2)){const av=R.f1.add(R.f2).div(2);note+=` Check: the average of the roots is $\\dfrac{${T(R.f1)}+(${T(R.f2)})}{2}=${T(av)}$.`}
+  if(R.kind==='irr')note+=` Check: the average of the roots is $\\dfrac{${r2(R.x1)}+(${r2(R.x2)})}{2}\\approx ${r2((R.x1+R.x2)/2)}$.`;
+  if(R.kind==='none')note+=' It still exists even when there are no x-intercepts.';
+  const v=vertex(q,{aosTitle:'Axis of symmetry',aosNote:note});
+  const aos=Object.assign({p:'b) Axis of symmetry'},v.steps[0]);
+  aos.t=aos.t.concat([`\\text{Axis of symmetry: } x=${T(v.xv)}`]);
+  steps.push(aos,Object.assign({p:'c) Vertex'},v.steps[1]),Object.assign({p:'c) Vertex'},v.steps[2]));
+  const pts=[{x:v.xv.v,y:v.yv.v,lab:`V(${o.X(v.xv)}, ${o.X(v.yv)})`,k:'v'}];
+  if(R.kind==='one'){pts[0].lab=`V(${o.X(v.xv)}, 0)`}
+  if(R.kind==='rat'||R.kind==='irr'){
+    const l=(f,x)=>f?o.X(f):r2(x);
+    pts.push({x:R.x1,y:0,lab:`(${l(R.f1,R.x1)}, 0)`,k:'r'},{x:R.x2,y:0,lab:`(${l(R.f2,R.x2)}, 0)`,k:'r'});
+  }
+  const yi=o.C,lines=[`y\\text{-intercept: }(0,\\ ${T(yi)})`];
+  if(!v.xv.eq(0)){pts.push({x:0,y:yi.v,lab:`(0, ${o.X(yi)})`,k:'y'});const mx=v.xv.mul(2);pts.push({x:mx.v,y:yi.v,lab:`(${o.X(mx)}, ${o.X(yi)})`,k:'m'});lines.push(`\\text{mirror point: }(${T(mx)},\\ ${T(yi)})`)}
+  steps.push(st('Plot the key points and sketch',lines,`The y-intercept is c. Its mirror image across $x=${T(v.xv)}$ is the same distance on the other side. ${o.A.n>0?'a > 0 so the graph opens up':'a < 0 so the graph opens down'}; draw a smooth U through the points with arrows on the ends.`,{p:'d) Sketch',graph:{a:o.A.v,b:o.B.v,c:o.C.v,pts}}));
+  const xi=R.kind==='none'?'none':R.kind==='one'?`x = ${o.X(R.x)}`:(R.kind==='rat'?`x = ${o.X(R.f1)}, ${o.X(R.f2)}`:`x ≈ ${r2(R.x1)}, ${r2(R.x2)}`);
+  const xiT=R.kind==='none'?'\\text{none}':R.kind==='one'?`x=${T(R.x)}`:(R.kind==='rat'?`x=${T(R.f1)},\\ ${T(R.f2)}`:`x\\approx ${r2(R.x1)},\\ ${r2(R.x2)}`);
+  return{steps,ans:`\\text{x-int: }${xiT};\\ \\text{AoS: }x=${T(v.xv)};\\ \\text{vertex }(${T(v.xv)},\\ ${T(v.yv)})`,ansTxt:`x-intercepts: ${xi}; axis of symmetry x = ${o.X(v.xv)}; vertex ${'('+o.X(v.xv)+', '+o.X(v.yv)+')'}`,graph:steps[steps.length-1].graph,o};
+}
+
+// ---------- prompts ----------
+const PROMPT={
+  solve:'Solve using the quadratic formula. Give exact roots and approximate roots to the nearest hundredth.',
+  count:'Use the discriminant to determine the number of roots.',
+  nature:'Use the discriminant to describe the roots: how many, and rational or irrational?',
+  vertex:'Find the vertex of the parabola.',
+  full:'Find the x-intercepts, the axis of symmetry and the vertex. Then sketch the graph, labelling key points.'
+};
+function work(q){
+  if(q.type==='solve')return solve(q);
+  if(q.type==='count')return disc(q,'count');
+  if(q.type==='nature')return disc(q,'nature');
+  if(q.type==='vertex')return vertex(q);
+  return full(q);
+}
+function qTex(q){const o=norm(q);return(q.type==='vertex'||q.type==='full')?'y='+polyTex(o.A,o.B,o.C,o.dec):eqTex(q)}
+function qTxt(q){const o=norm(q);return(q.type==='vertex'||q.type==='full')?'y = '+polyTxt(o.A,o.B,o.C,o.dec):eqTxt(q)}
+
+// ---------- random generator ----------
+const rint=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const nz=(lo,hi)=>{let v=0;while(v===0)v=rint(lo,hi);return v};
+const gcd3=(a,b,c)=>gcd(gcd(a,b),c);
+function genKind(kind,lvl){
+  for(let t=0;t<500;t++){
+    let a,b,c;
+    if(kind==='rat'){
+      const k=pick([1,1,-1]);
+      const p=lvl===1?1:pick([1,1,2,3]),s=lvl===1?1:pick([1,2,3,5]);
+      const r=rint(-8,8),u=rint(-8,8);
+      a=k*p*s;b=-k*(p*u+s*r);c=k*r*u;
+      if(r*s===u*p)continue; if(c===0&&Math.random()<.85)continue;
+    }else if(kind==='one'){
+      const k=lvl===1?1:pick([1,-1,2,3]),p=lvl===1?1:rint(1,4),qq=nz(-7,7);
+      a=k*p*p;b=2*k*p*qq;c=k*qq*qq;
+    }else{
+      a=lvl===1?pick([1,1,-1,2]):nz(-6,6);b=rint(-12,12);c=nz(-12,12);
+      const D=b*b-4*a*c;
+      if(kind==='irr'&&(D<=0||isSq(D)))continue;
+      if(kind==='none'&&D>=0)continue;
+    }
+    if(Math.abs(b)>40||Math.abs(c)>60||a===0)continue;
+    if(lvl===2&&Math.abs(a)===1&&Math.random()<.6)continue;
+    if(gcd3(a,b,c)>1&&Math.random()<.7)continue;
+    return{a,b,c};
+  }
+  return{a:1,b:-5,c:6};
+}
+function rearrange(q){
+  const{a,b,c}=q,A=F(a),B=F(b),C=F(c),Z=F(0);
+  const opts=[];
+  if(c!==0)opts.push([polyTex(A,B,Z,false)+'='+(-c),polyTxt(A,B,Z,false)+' = '+String(-c).replace('-','−')]);
+  if(c!==0)opts.push([String(-c)+'='+polyTex(A,B,Z,false),String(-c).replace('-','−')+' = '+polyTxt(A,B,Z,false)]);
+  if(b!==0)opts.push([polyTex(A,Z,Z,false)+'='+polyTex(Z,B.neg(),C.neg(),false),polyTxt(A,Z,Z,false)+' = '+polyTxt(Z,B.neg(),C.neg(),false)]);
+  if(!opts.length)return q;
+  const[o,ot]=pick(opts);return Object.assign({},q,{orig:o,origTxt:ot});
+}
+function genQ(type,lvl){
+  if(type==='mixed')type=pick(['solve','solve','count','nature','vertex','full']);
+  let q;
+  if(type==='solve'){q=genKind(pick(['rat','irr','irr','one','none'].slice(0,lvl===1?4:5)),lvl);if(lvl===2&&Math.random()<.45)q=rearrange(q)}
+  else if(type==='count'||type==='nature'){q=genKind(pick(['rat','irr','one','none']),lvl);if(lvl===2&&Math.random()<.35)q=rearrange(q)}
+  else if(type==='vertex'){
+    for(;;){
+      const a=lvl===1?pick([1,1,-1,2,-2]):nz(-5,5);let b,c=rint(-12,12);
+      if(lvl===1){const h=nz(-6,6);b=-2*a*h}else b=nz(-12,12);
+      const yv=c-b*b/(4*a);if(Math.abs(yv)>40)continue;q={a,b,c};break;
+    }
+  }else{
+    for(let t=0;t<400;t++){
+      q=genKind(pick(['rat','rat','rat','irr','one','none']),lvl);
+      const xv=-q.b/(2*q.a),yv=q.c-q.b*q.b/(4*q.a);
+      if(Math.abs(xv)<=7&&Math.abs(yv)<=14&&Math.abs(q.c)<=20)break;
+    }
+  }
+  q.type=type;return q;
+}
+
+
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const hasK=typeof katex!=='undefined';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function M(t,d){if(hasK){try{return katex.renderToString(t,{throwOnError:false,displayMode:!!d})}catch(e){}}return '<code>'+esc(t)+'</code>'}
+if(typeof renderMathInElement!=='undefined')renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+const inl=s=>(s||'').replace(/\$([^$]+)\$/g,(m,t)=>M(t,false));
+const num=x=>{const s=(Math.round(x*100)/100).toString();return s==='-0'?'0':s.replace('-','−')};
+
+// ---------- graphs ----------
+const GC=[];
+const RO=new ResizeObserver(es=>{for(const e of es)drawG(e.target)});
+function fig(cfg,cls=''){GC.push(cfg);return `<div class="fig gf ${cls}" data-g="${GC.length-1}"><svg aria-label="Graph of the parabola"></svg></div>`}
+function hook(root){$$('.gf',root).forEach(el=>{if(el._c)return;el._c=GC[+el.dataset.g];RO.observe(el)})}
+function nice(r,px){const raw=r/Math.max(3,px/46);for(const s of[1,2,5,10,20,50,100,200])if(s>=raw)return s;return 500}
+function autoWin(c){
+  const xv=-c.b/(2*c.a),yv=c.c-c.b*c.b/(4*c.a),P=c.pts||[];
+  let x0=Math.min(xv,...P.map(p=>p.x)),x1=Math.max(xv,...P.map(p=>p.x));
+  const pad=Math.max(2,(x1-x0)*.3);x0-=pad;x1+=pad;
+  if(x1-x0<8){const m=(x0+x1)/2;x0=m-4;x1=m+4}
+  if(x0>0&&x0<4)x0=-1;if(x1<0&&x1>-4)x1=1;
+  let y0=Math.min(0,yv,...P.map(p=>p.y)),y1=Math.max(0,yv,...P.map(p=>p.y));
+  const sp=Math.max(y1-y0,4);
+  if(c.a>0){y1=Math.max(y1,y0+sp*1.35)+1;y0-=1+sp*.12}else{y0=Math.min(y0,y1-sp*1.35)-1;y1+=1+sp*.12}
+  return[x0,x1,y0,y1];
+}
+let clipN=0;
+function drawG(el){
+  const c=el._c,s=el.firstElementChild,W=el.clientWidth,H=el.clientHeight;if(!c||!W||!H)return;
+  const[x0,x1,y0,y1]=c.win||autoWin(c);
+  const m=8,X=x=>m+(x-x0)/(x1-x0)*(W-2*m),Y=y=>m+(y1-y)/(y1-y0)*(H-2*m);
+  const sx=nice(x1-x0,W),sy=nice(y1-y0,H);
+  const minorX=(x1-x0)<=40,minorY=(y1-y0)<=40;
+  let g='';
+  for(let x=Math.ceil(x0);x<=x1;x++){if(!minorX&&x%sx)continue;g+=`<line x1="${X(x)}" x2="${X(x)}" y1="0" y2="${H}" stroke="var(--${x%sx===0?'grid2':'grid'})" stroke-width="1"/>`}
+  for(let y=Math.ceil(y0);y<=y1;y++){if(!minorY&&y%sy)continue;g+=`<line y1="${Y(y)}" y2="${Y(y)}" x1="0" x2="${W}" stroke="var(--${y%sy===0?'grid2':'grid'})" stroke-width="1"/>`}
+  const ax=Math.min(Math.max(X(0),0),W),ay=Math.min(Math.max(Y(0),0),H);
+  if(y0<=0&&y1>=0)g+=`<line x1="0" x2="${W}" y1="${ay}" y2="${ay}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  if(x0<=0&&x1>=0)g+=`<line y1="0" y2="${H}" x1="${ax}" x2="${ax}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  const small=W<300;
+  if(!small){
+    for(let x=Math.ceil(x0/sx)*sx;x<=x1;x+=sx){if(x===0||(c.showPts!==false&&(c.pts||[]).some(q=>Math.abs(Y(q.y)-ay)<24&&Math.abs(X(q.x)-X(x))<34)))continue;const ty=Math.min(Math.max(ay+17,16),H-5);g+=`<text x="${X(x)}" y="${ty}" font-size="13" text-anchor="middle" fill="var(--mute)">${num(x)}</text>`}
+    const P0=(c.showPts!==false?c.pts||[]:[]).map(q=>[X(q.x),Y(q.y)]);
+    for(let y=Math.ceil(y0/sy)*sy;y<=y1;y+=sy){if(y===0||P0.some(([qx,qy])=>Math.abs(qy-Y(y))<16&&Math.abs(qx-ax)<60))continue;const tx=Math.min(Math.max(ax+6,4),W-30);g+=`<text x="${tx}" y="${Y(y)+4}" font-size="13" fill="var(--mute)">${num(y)}</text>`}
+  }
+  const id='cl'+(++clipN);
+  let d='';for(let i=0;i<=260;i++){const x=x0+(x1-x0)*i/260,y=c.a*x*x+c.b*x+c.c;const yy=Math.max(-H*3,Math.min(H*4,Y(y)));d+=(i?'L':'M')+X(x).toFixed(1)+' '+yy.toFixed(1)}
+  g+=`<clipPath id="${id}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" clip-path="url(#${id})"/>`;
+  const xv=-c.b/(2*c.a),yv=c.c-c.b*c.b/(4*c.a);
+  if(c.aos!==false&&xv>=x0&&xv<=x1){g+=`<line x1="${X(xv)}" x2="${X(xv)}" y1="0" y2="${H}" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="6 5"/>`;if(!small){const lab='x = '+num(xv),tx=X(xv)+8,anc=tx+70>W?'end':'start';g+=`<text x="${anc==='end'?X(xv)-8:tx}" y="${c.a>0?20:H-12}" font-size="14" font-weight="700" fill="var(--red)" text-anchor="${anc}">${esc(lab)}</text>`}}
+  if(c.showPts!==false)for(const p of(c.pts||[])){
+    if(p.x<x0||p.x>x1||p.y<y0||p.y>y1)continue;
+    const px=X(p.x),py=Y(p.y),col=p.k==='v'?'var(--red)':p.k==='r'?'var(--teal)':'var(--ink)';
+    g+=`<circle cx="${px}" cy="${py}" r="5.5" fill="var(--bg)" stroke="${col}" stroke-width="3"/>`;
+    if(small||!p.lab)continue;
+    let anc,dx,dy;
+    if(p.k==='v'){anc='middle';dx=0;dy=c.a>0?24:-14;if(Math.abs(py-Y(0))<26&&(c.pts||[]).some(q=>q.k==='r'))dy=c.a>0?40:-32}else{const out=p.x<xv?-1:1;anc=out<0?'end':'start';dx=out*9;dy=c.a>0?19:-10}
+    let tx=px+dx;const w=p.lab.length*7.4;
+    if(anc==='end'&&tx-w<2){anc='start';tx=px+9}else if(anc==='start'&&tx+w>W-2){anc='end';tx=px-9}else if(anc==='middle'){tx=Math.min(Math.max(tx,w/2+2),W-w/2-2)}
+    const ty=Math.min(Math.max(py+dy,16),H-6);
+    g+=`<text x="${tx}" y="${ty}" font-size="14" font-weight="700" fill="${col}" text-anchor="${anc}">${esc(p.lab)}</text>`;
+  }
+  s.innerHTML=g;
+}
+
+// ---------- steppers ----------
+function stepsHTML(steps){let lp='';return steps.map((s,i)=>{let ph='';if(s.p&&s.p!==lp){ph=`<span class="part">${esc(s.p)}</span>`;lp=s.p}
+  return `<li class="step">${ph}<div class="sh"><span class="sn">${i+1}</span><b>${s.h}</b></div><div class="ml">${s.t.map(t=>M(t,true)).join('')}</div>${s.n?`<p class="note">${inl(s.n)}</p>`:''}${s.graph?fig(s.graph):''}</li>`}).join('')}
+function mountSteps(el,steps,{start=1,ans=null}={}){
+  el.innerHTML=`<ol class="steps">${stepsHTML(steps)}</ol><div class="bar"><button class="btn pri" data-a="next">${start?'Next step':'Show first step'}</button><button class="btn" data-a="all">Show all steps</button>${ans?'<button class="btn" data-a="ans">Answer only</button>':''}<button class="btn ghost" data-a="reset">Start over</button><span class="cnt"></span></div>${ans?`<div class="ans" hidden><b>Answer</b>${M(ans,false)}</div>`:''}`;
+  let k=start;const L=$$('.step',el),cnt=$('.cnt',el),nx=$('[data-a=next]',el),A=$('.ans',el);
+  const upd=()=>{L.forEach((li,i)=>li.hidden=i>=k);cnt.textContent=`${k} of ${L.length} steps`;nx.disabled=k>=L.length;nx.textContent=k?'Next step':'Show first step';if(A&&k>=L.length)A.hidden=false};
+  el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!el.contains(b))return;const a=b.dataset.a;
+    if(a==='next'&&k<L.length){k++;upd();L[k-1].scrollIntoView({block:'nearest',behavior:'smooth'})}
+    else if(a==='all'){k=L.length;upd()}else if(a==='ans'){A.hidden=false}else if(a==='reset'){k=start;if(A)A.hidden=true;upd()}};
+  upd();hook(el);
+}
+function mountChips(chipsEl,wEl,list,startIdx=0){
+  const show=i=>{$$('.chip',chipsEl).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const it=list[i];const w=work(it.q);
+    mountSteps(wEl,w.steps,{start:1,ans:w.ans});
+    const t=document.createElement('div');t.className='tool';t.innerHTML=`<button class="btn ghost" type="button">Graph this in the explorer ↑</button>`;t.firstChild.onclick=()=>loadEx(it.q);wEl.appendChild(t)};
+  chipsEl.innerHTML=list.map(it=>`<button class="chip" type="button" aria-pressed="false">${esc(it.l)}</button>`).join('');
+  $$('.chip',chipsEl).forEach((b,i)=>b.onclick=()=>show(i));show(startIdx);
+}
+
+// ---------- explorer ----------
+const AV=[-6,-5,-4,-3,-2,-1.5,-1,-0.5,0.5,1,1.5,2,3,4,5,6];
+const ex={a:1,b:-6,c:8};
+const exFig=$('#exFig');exFig._c={a:1,b:-6,c:8,win:[-10,10,-10,10],pts:[]};RO.observe(exFig);
+const PRE=[{l:'x² − 6x + 8 (W4 1a)',a:1,b:-6,c:8},{l:'x² − 6x + 9: one root',a:1,b:-6,c:9},{l:'x² − 5x + 11: no roots',a:1,b:-5,c:11},{l:'3x² + 8x − 5: two roots',a:3,b:8,c:-5},{l:'−x² − 4x + 5 (W4 1b)',a:-1,b:-4,c:5},{l:'2x² − 8x + 11',a:2,b:-8,c:11},{l:'−5x² + 8x − 3',a:-5,b:8,c:-3}];
+$('#exPre').innerHTML=PRE.map((p,i)=>`<button class="chip" type="button" data-i="${i}">${esc(p.l)}</button>`).join('');
+$('#exPre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const p=PRE[+b.dataset.i];setEx(p.a,p.b,p.c)}};
+function qOf(){return{a:Number.isInteger(ex.a)?ex.a:String(ex.a),b:ex.b,c:ex.c}}
+function setEx(a,b,c){if(a===0||!isFinite(a))a=ex.a;ex.a=a;ex.b=Math.round(b)||0;ex.c=Math.round(c)||0;renderEx()}
+function renderEx(){
+  const q=qOf(),o=norm(q),R=roots(q),V=vertex(q),{T,P}=o;
+  let ai=AV.indexOf(ex.a);if(ai<0)ai=AV.reduce((bi,v,i)=>Math.abs(v-ex.a)<Math.abs(AV[bi]-ex.a)?i:bi,0);
+  $('#sa').value=ai;$('#na').value=ex.a;$('#sb').value=ex.b;$('#nb').value=ex.b;$('#sc').value=ex.c;$('#nc').value=ex.c;
+  $('#exEq').innerHTML=M('y='+polyTex(o.A,o.B,o.C,o.dec),false);
+  const D=o.D.v,n=R.kind==='none'?0:R.kind==='one'?1:2;
+  const lbl=n===0?'No real roots':n===1?'One real root':`Two real ${R.kind==='rat'?'rational':'irrational'} roots`;
+  const s=solve(q);
+  const pos=50+46*Math.tanh(D/60);
+  const pts=[{x:V.xv.v,y:V.yv.v,lab:`V(${num(V.xv.v)}, ${num(V.yv.v)})`,k:'v'}];
+  if(n===2)pts.push({x:R.x1,y:0,lab:`(${num(R.x1)}, 0)`,k:'r'},{x:R.x2,y:0,lab:`(${num(R.x2)}, 0)`,k:'r'});
+  if(Math.abs(V.xv.v)>1e-9)pts.push({x:0,y:ex.c,lab:`(0, ${num(ex.c)})`,k:'y'});
+  const off=Math.abs(V.xv.v)>10||Math.abs(V.yv.v)>10;
+  $('#exRead').innerHTML=`<div><span class="k">Discriminant</span>${M(`b^2-4ac=${P(o.B)}^2-4${P(o.A)}${P(o.C)}=${T(o.D)}`,false)}
+   <div class="meter" role="img" aria-label="Discriminant ${T(o.D)}"><i class="tick"></i><b class="mk" style="left:${pos}%"></b></div><div class="mlab"><span>negative: 0 roots</span><span>0: 1 root</span><span>positive: 2 roots</span></div>
+   <p style="margin:8px 0 0"><span class="badge b${n}">${lbl}</span></p></div>
+   <div><span class="k">Roots (x-intercepts)</span>${M(s.ans,false)}</div>
+   <div><span class="k">Axis of symmetry and vertex</span>${M(`x=-\\frac{b}{2a}=${T(V.xv)},\\quad`+V.ans.replace('\\text{vertex }','\\text{vertex }'),false)}<br><span style="font-size:15px;color:var(--mute)">${o.A.n>0?'a > 0: opens up, vertex is a minimum':'a < 0: opens down, vertex is a maximum'}${off&&!$('#exFit').checked?'. Vertex is off the grid: tick “Zoom to fit”.':''}</span></div>
+   <div><span class="k">y-intercept</span>${M(`(0,\\ ${T(o.C)})`,false)}</div>`;
+  Object.assign(exFig._c,{a:o.A.v,b:ex.b,c:ex.c,pts,aos:$('#exAos').checked,showPts:$('#exPts').checked,win:$('#exFit').checked?null:[-10,10,-10,10]});
+  drawG(exFig);
+}
+function loadEx(q){const a=F(q.a).v,b=F(q.b).v,c=F(q.c).v;$('#exFit').checked=Math.abs(-b/(2*a))>9||Math.abs(c-b*b/(4*a))>9;setEx(a,b,c);$('#explorer').scrollIntoView({behavior:'smooth'})}
+$('#sa').oninput=e=>setEx(AV[+e.target.value],ex.b,ex.c);
+$('#sb').oninput=e=>setEx(ex.a,+e.target.value,ex.c);
+$('#sc').oninput=e=>setEx(ex.a,ex.b,+e.target.value);
+$('#na').onchange=e=>{const v=Math.round(+e.target.value*2)/2;setEx(v===0?ex.a:v,ex.b,ex.c)};
+$('#nb').onchange=e=>setEx(ex.a,+e.target.value,ex.c);
+$('#nc').onchange=e=>setEx(ex.a,ex.b,+e.target.value);
+['#exAos','#exPts','#exFit'].forEach(s=>$(s).onchange=renderEx);
+renderEx();
+
+// ---------- static derivations ----------
+const DER=[
+ st('Start with the general equation',['ax^2+bx+c=0']),
+ st('Divide every term by a',['x^2+\\dfrac{b}{a}x+\\dfrac{c}{a}=0'],'Completing the square needs the x² coefficient to be 1.'),
+ st('Move the constant to the right side',['x^2+\\dfrac{b}{a}x=-\\dfrac{c}{a}']),
+ st('Add (half of b/a)² to both sides',['x^2+\\dfrac{b}{a}x+\\left(\\dfrac{b}{2a}\\right)^2=\\left(\\dfrac{b}{2a}\\right)^2-\\dfrac{c}{a}'],'Half of $\\frac{b}{a}$ is $\\frac{b}{2a}$. Squaring it makes the left side a perfect square.'),
+ st('Factor the left side as a perfect square',['\\left(x+\\dfrac{b}{2a}\\right)^2=\\dfrac{b^2}{4a^2}-\\dfrac{c}{a}']),
+ st('Use a common denominator on the right',['\\left(x+\\dfrac{b}{2a}\\right)^2=\\dfrac{b^2-4ac}{4a^2}'],'Multiply $\\frac{c}{a}$ by $\\frac{4a}{4a}$. Notice the discriminant appearing.'),
+ st('Square root both sides (±)',['x+\\dfrac{b}{2a}=\\pm\\dfrac{\\sqrt{b^2-4ac}}{2a}'],'$\\sqrt{4a^2}=2a$. Both the positive and negative roots work.'),
+ st('Subtract b/2a to isolate x',['x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}'],'That’s the quadratic formula.')
+];
+mountSteps($('#derive'),DER,{start:1});
+const VDER=[
+ st('The two roots',['x_1=\\dfrac{-b+\\sqrt{b^2-4ac}}{2a},\\qquad x_2=\\dfrac{-b-\\sqrt{b^2-4ac}}{2a}']),
+ st('Add them',['x_1+x_2=\\dfrac{-b+\\sqrt{b^2-4ac}-b-\\sqrt{b^2-4ac}}{2a}=\\dfrac{-2b}{2a}=-\\dfrac{b}{a}'],'The square roots cancel because one is added and one is subtracted.'),
+ st('Divide by 2 to average',['x=\\dfrac{x_1+x_2}{2}=-\\dfrac{b}{a}\\div 2=-\\dfrac{b}{2a}'])
+];
+mountSteps($('#vderive'),VDER,{start:1});
+
+// ---------- lesson examples ----------
+const S=(o)=>Object.assign({type:'solve'},o);
+mountChips($('#solveChips'),$('#solveW'),[
+ {l:'Rational: 0 = x² − 7x + 12',q:S({a:1,b:-7,c:12})},
+ {l:'Rational: 0 = 3x² + 11x − 4',q:S({a:3,b:11,c:-4})},
+ {l:'Rational: −9 = x² − 6x',q:S({a:1,b:-6,c:9,orig:'-9=x^2-6x'})},
+ {l:'Irrational: 0 = 3x² + 8x − 5',q:S({a:3,b:8,c:-5})},
+ {l:'Irrational: −5 = −x² − 10x',q:S({a:-1,b:-10,c:5,orig:'-5=-x^2-10x'})},
+ {l:'Non-real: 0 = x² − 5x + 11',q:S({a:1,b:-5,c:11})},
+ {l:'Non-real: −7 = 2x² − 4x',q:S({a:2,b:-4,c:7,orig:'-7=2x^2-4x'})}]);
+mountChips($('#discChips'),$('#discW'),[
+ {l:'a) 0 = x² + 10x + 25',q:{type:'nature',a:1,b:10,c:25}},
+ {l:'b) 0 = −2x² + 2x + 7',q:{type:'nature',a:-2,b:2,c:7}},
+ {l:'c) 0 = 2x² + 2x + 7',q:{type:'nature',a:2,b:2,c:7}}]);
+mountChips($('#vtxChips'),$('#vtxW'),[
+ {l:'a) y = x² − 6x + 11',q:{type:'vertex',a:1,b:-6,c:11}},
+ {l:'b) y = −3x² + 2x − 1',q:{type:'vertex',a:-3,b:2,c:-1}}]);
+mountChips($('#togChips'),$('#togW'),[
+ {l:'Ex 2: y = −5x² + 8x − 3',q:{type:'full',a:-5,b:8,c:-3}},
+ {l:'Ex 3: y = 2x² − 8x + 11',q:{type:'full',a:2,b:-8,c:11}},
+ {l:'Ex 4: y = x² − 10x + 25',q:{type:'full',a:1,b:-10,c:25}}]);
+
+// mini graphs in discriminant cards
+$$('.gfx').forEach(el=>{const c=JSON.parse(el.dataset.cfg);const xv=-c.b/(2*c.a),yv=c.c-c.b*c.b/(4*c.a);const pts=[{x:xv,y:yv,k:'v'}];const D=c.b*c.b-4*c.a*c.c;if(D>0){const r=Math.sqrt(D);pts.push({x:(-c.b+r)/(2*c.a),y:0,k:'r'},{x:(-c.b-r)/(2*c.a),y:0,k:'r'})}
+  el.classList.add('gf');el._c=Object.assign(c,{pts,aos:false});RO.observe(el)});
+
+// ---------- worksheet practice ----------
+const Q3=[
+ {id:'3a',cond:'b^2-4ac<0',steps:[st('Look at the formula',['x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}'],'The discriminant sits under the square root.'),st('Reason',['\\sqrt{\\text{negative}}\\ \\text{is not a real number}'],'No real number squares to a negative, so the formula gives no real answers.'),st('Example',['x^2+2x+5=0','b^2-4ac=4-4(1)(5)=-16<0'],'The parabola $y=x^2+2x+5$ has its vertex at $(-1,4)$ and opens up, so it never reaches the x-axis.')],ans:'\\text{No real roots}'},
+ {id:'3b',cond:'b^2-4ac=0',steps:[st('Reason',['x=\\dfrac{-b\\pm\\sqrt{0}}{2a}=\\dfrac{-b}{2a}'],'Adding or subtracting 0 gives the same value, so both answers are equal.'),st('Example',['x^2-6x+9=0','b^2-4ac=36-36=0','x=\\dfrac{6}{2}=3'],'This is $(x-3)^2=0$. The vertex $(3,0)$ is on the x-axis.')],ans:'\\text{One real (double) root}'},
+ {id:'3c',cond:'b^2-4ac>0\\text{, perfect square}',steps:[st('Reason',['\\sqrt{b^2-4ac}\\ \\text{is a whole number}'],'The ± gives two different answers, and both are fractions of integers, so they are rational. The quadratic factors.'),st('Example',['x^2-7x+12=0','b^2-4ac=49-48=1,\\quad\\sqrt1=1','x=\\dfrac{7\\pm1}{2}=4\\ \\text{or}\\ 3'],'It factors as $(x-4)(x-3)=0$.')],ans:'\\text{Two real rational roots}'},
+ {id:'3d',cond:'b^2-4ac>0\\text{, not a perfect square}',steps:[st('Reason',['\\sqrt{b^2-4ac}\\ \\text{is irrational}'],'There are still two different real answers, but the square root never ends or repeats, so the roots are irrational. It does not factor over the integers.'),st('Example',['x^2+5x+2=0','b^2-4ac=25-8=17','x=\\dfrac{-5\\pm\\sqrt{17}}{2}\\approx-0.44,\\ -4.56'])],ans:'\\text{Two real irrational roots}'}
+];
+const PR=[
+ {g:'W3 Question 1',p:'Use the quadratic formula to solve each equation. Express answers as approximate roots rounded to 2 decimal places.',items:[
+  S({id:'1a',a:7,b:24,c:9}),S({id:'1b',a:2,b:4,c:-7}),S({id:'1c',a:4,b:-12,c:9}),S({id:'1d',a:2,b:-7,c:4,orig:'2x^2-7x=-4'}),S({id:'1e',a:3,b:5,c:-1,orig:'3x^2+5x=1'}),S({id:'1f',a:16,b:24,c:9,orig:'16x^2+24x=-9'})]},
+ {g:'W3 Question 2',p:'Use the quadratic formula to solve. Express your answers as approximate roots, rounded to the nearest hundredth.',items:[
+  S({id:'2a',a:3,b:14,c:5}),S({id:'2b',a:8,b:12,c:1}),S({id:'2c',a:4,b:-7,c:-1}),S({id:'2d',a:10,b:-45,c:-7}),S({id:'2e',a:-5,b:16,c:-2}),S({id:'2f',a:-6,b:17,c:5}),S({id:'2g',a:1,b:5,c:2}),S({id:'2h',a:5,b:-3,c:2})]},
+ {g:'W3 Question 3',p:'Describe the roots of ax² + bx + c = 0 in each situation. Explain your reasoning and give an example.',concept:Q3},
+ {g:'W3 Question 4',p:'Use the discriminant to determine the number of roots for each quadratic equation.',items:[
+  {id:'4a',type:'count',a:1,b:-10,c:25},{id:'4b',type:'count',a:3,b:4,c:'4/3'},{id:'4c',type:'count',a:2,b:-8,c:9},{id:'4d',type:'count',a:-2,b:'0.75',c:5}]},
+ {g:'W4 Question 1',p:'Find the x-intercepts and the vertex of each parabola. Then sketch its graph.',items:[
+  {id:'1a',type:'full',a:1,b:-6,c:8},{id:'1b',type:'full',a:-1,b:-4,c:5}]}
+];
+const TAG={solve:'Solve',count:'Number of roots',nature:'Nature of roots',vertex:'Vertex',full:'Intercepts, vertex, sketch'};
+function cardHTML(label,tag,prompt,eq){return `<article class="pq"><header><span class="qn">${esc(label)}</span><span class="tag">${esc(tag)}</span></header>${prompt?`<p class="prompt">${esc(prompt)}</p>`:''}<div class="qeq">${M(eq,true)}</div><div class="wk"></div></article>`}
+$('#prac').innerHTML=PR.map((g,gi)=>`<div class="pgrp"><h3>${esc(g.g)}</h3><p>${esc(g.p)}</p><div class="pgrid" data-g="${gi}">${(g.items||g.concept).map(it=>g.concept?cardHTML(it.id,'Explain',null,it.cond):cardHTML(it.id,TAG[it.type],null,qTex(it))).join('')}</div></div>`).join('');
+PR.forEach((g,gi)=>{const cards=$$(`.pgrid[data-g="${gi}"] .wk`);(g.items||g.concept).forEach((it,i)=>{if(g.concept)mountSteps(cards[i],it.steps,{start:0,ans:it.ans});else{const w=work(it);mountSteps(cards[i],w.steps,{start:0,ans:w.ans})}})});
+
+// full answer key
+$('#keyAll').innerHTML=PR.map(g=>`<div class="keygrp"><h3>${esc(g.g)}</h3><div class="scroll"><table class="tbl keytbl"><tbody>${(g.items||g.concept).map(it=>`<tr><td>${esc(it.id)}</td><td>${M(g.concept?it.ans:work(it).ans,false)}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+
+// ---------- generator ----------
+let SET=[];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+['gType','gLvl','gN'].forEach(id=>{const v=store.get('qg-'+id);if(v&&[...$('#'+id).options].some(o=>o.value===v))$('#'+id).value=v;$('#'+id).onchange=()=>store.set('qg-'+id,$('#'+id).value)});
+function renderSet(){
+  $('#gList').innerHTML=SET.map((q,i)=>`<article class="pq"><header><span class="qn">Q${i+1}</span><span class="tag">${TAG[q.type]}</span></header><p class="prompt">${esc(PROMPT[q.type])}</p><div class="qeq">${M(qTex(q),true)}</div><div class="wk"></div></article>`).join('');
+  const W=$$('#gList .wk');SET.forEach((q,i)=>{const w=work(q);q._w=w;mountSteps(W[i],w.steps,{start:0,ans:w.ans})});
+  $('#gKey').innerHTML=SET.map(q=>`<li>${M(qTex(q),false)} <br>${M(q._w.ans,false)}</li>`).join('');
+}
+const newQ=()=>genQ($('#gType').value,+$('#gLvl').value);
+$('#gNew').onclick=()=>{SET=Array.from({length:+$('#gN').value},newQ);$('#gKeyBox').open=false;renderSet();flash('New set ready')};
+$('#gAdd').onclick=()=>{SET.push(newQ());renderSet();const c=$$('#gList .pq');c[c.length-1].scrollIntoView({block:'nearest',behavior:'smooth'})};
+function flash(t){const f=$('#gFlash');f.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>f.textContent='',2200)}
+$('#gCopy').onclick=async()=>{
+  const txt=SET.map((q,i)=>`Q${i+1}. ${PROMPT[q.type]}\n    ${qTxt(q)}`).join('\n\n')+'\n\nANSWER KEY\n'+SET.map((q,i)=>`Q${i+1}. ${q._w.ansTxt}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);flash('Copied to clipboard')}catch(e){flash('Copy was blocked here. Select the questions and copy them instead.')}
+};
+SET=Array.from({length:+$('#gN').value},newQ);renderSet();
+
+}
+</script>
+</body>
+</html>
